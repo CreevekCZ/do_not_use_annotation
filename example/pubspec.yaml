@@ -1,0 +1,16 @@
+name: do_not_use_annotation_example
+description: Example project demonstrating the do_not_use_annotation plugin
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  do_not_use_annotation:
+    path: ../
+
+dev_dependencies:
+  custom_lint: ^0.8.1
+  lints: ^6.0.0
+

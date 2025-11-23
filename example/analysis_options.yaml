@@ -1,0 +1,14 @@
+# This file configures the static analysis results for the example project.
+
+include: package:lints/recommended.yaml
+
+# Enable custom_lint to detect @DoNotUse usage
+analyzer:
+  plugins:
+    - custom_lint
+
+# The do_not_use lint will show as INFO by default
+# You can configure severity:
+# custom_lint:
+#   rules:
+#     do_not_use: warning  # or 'error'

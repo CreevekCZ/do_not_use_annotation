@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="do_not_use_annotation API docs, for the Dart programming language.">
+  <title>do_not_use_annotation - Dart API docs</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="static-assets/github.css?v1">
+  <link rel="stylesheet" href="static-assets/styles.css?v1">
+  <link rel="icon" href="static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li class="self-crumb">do_not_use_annotation package</li>
+  </ol>
+  <div class="self-name">do_not_use_annotation</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div id="dartdoc-main-content" class="main-content">
+      
+<section class="desc markdown">
+  <h1 id="do_not_use_annotation">do_not_use_annotation</h1>
+<p>A Dart package that provides <code>@DoNotUse</code> and <code>@doNotUse</code> annotations to mark elements that should not be used. Similar to <code>@deprecated</code>, but shows as INFO messages (like TODOs) instead of warnings, so it won't fail your analyzer or CI builds.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li>✅ Mark classes, methods, properties, enums, enum values, functions, and variables with <code>@DoNotUse</code></li>
+<li>✅ Optional description parameter to explain why the element should not be used</li>
+<li>✅ <strong>Shows as INFO messages in your IDE and Problems tab</strong> (via custom_lint)</li>
+<li>✅ Does not fail <code>dart analyze</code> (INFO level only, not warnings or errors)</li>
+<li>✅ Works with any Dart or Flutter project</li>
+<li>✅ Integrated with <code>custom_lint</code> for automatic detection</li>
+</ul>
+<h2 id="installation">Installation</h2>
+<p>Add both packages to your <code>pubspec.yaml</code>:</p>
+<pre class="language-yaml"><code class="language-yaml">dependencies:
+  do_not_use_annotation: ^1.0.0
+
+dev_dependencies:
+  custom_lint: ^0.8.1
+</code></pre>
+<p>Then enable the plugin in your <code>analysis_options.yaml</code>:</p>
+<pre class="language-yaml"><code class="language-yaml">analyzer:
+  plugins:
+    - custom_lint
+</code></pre>
+<p>Then run:</p>
+<pre class="language-bash"><code class="language-bash">dart pub get
+</code></pre>
+<h2 id="usage">Usage</h2>
+<h3 id="basic-usage">Basic Usage</h3>
+<pre class="language-dart"><code class="language-dart">import 'package:do_not_use_annotation/do_not_use_annotation.dart';
+
+// Mark a class
+@DoNotUse('This class will be removed in v2.0')
+class OldClass {
+  void oldMethod() {
+    print('old');
+  }
+}
+
+// Mark a property
+class MyClass {
+  @DoNotUse('Use newProperty instead')
+  String oldProperty = 'old';
+  
+  String newProperty = 'new';
+}
+
+// Mark a method
+class AnotherClass {
+  @DoNotUse('Use newMethod() instead')
+  void oldMethod() {}
+  
+  void newMethod() {}
+}
+
+// Mark an enum value
+enum Status {
+  active,
+  @DoNotUse('Use inactive instead')
+  disabled,
+  inactive,
+}
+
+// Mark a function
+@DoNotUse('Use newFunction() instead')
+void oldFunction() {
+  print('old');
+}
+
+// Use the constant for simple cases (without description)
+@doNotUse
+class DeprecatedClass {}
+</code></pre>
+<h3 id="when-you-use-marked-elements">When You Use Marked Elements</h3>
+<p>When you use any element marked with <code>@DoNotUse</code>, you'll see an INFO message in your IDE's Problems tab:</p>
+<pre class="language-dart"><code class="language-dart">void main() {
+  final old = OldClass(); // ℹ️ INFO: The OldClass is marked with @DoNotUse: This class will be removed in v2.0
+  
+  final example = MyClass();
+  print(example.oldProperty); // ℹ️ INFO: The oldProperty is marked with @DoNotUse: Use newProperty instead
+  
+  final status = Status.disabled; // ℹ️ INFO: The disabled is marked with @DoNotUse: Use inactive instead
+}
+</code></pre>
+<h2 id="how-it-works">How It Works</h2>
+<p>This package includes a <code>custom_lint</code> plugin that:</p>
+<ol>
+<li><strong>Scans your code</strong> for <code>@DoNotUse</code> annotations</li>
+<li><strong>Detects usage</strong> of marked elements</li>
+<li><strong>Reports INFO messages</strong> at usage sites (similar to TODO comments)</li>
+<li><strong>Does not fail</strong> <code>dart analyze</code> or CI builds (INFO level only)</li>
+</ol>
+<h2 id="comparison-with-deprecated">Comparison with @deprecated</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>@deprecated</th>
+<th>@DoNotUse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marks old code</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Optional description</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Shows in IDE</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Shows in Problems tab</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Severity level</td>
+<td>WARNING</td>
+<td>INFO</td>
+</tr>
+<tr>
+<td>Fails analyzer by default</td>
+<td>⚠️ Yes (warnings)</td>
+<td>❌ No (info only)</td>
+</tr>
+<tr>
+<td>Can break CI builds</td>
+<td>⚠️ Yes</td>
+<td>❌ No</td>
+</tr>
+<tr>
+<td>Use case</td>
+<td>Hard deprecation</td>
+<td>Soft suggestions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="use-cases">Use Cases</h2>
+<ul>
+<li><strong>Soft deprecation</strong>: Mark code you want to phase out without breaking builds</li>
+<li><strong>Internal APIs</strong>: Mark internal APIs that should not be used by external code</li>
+<li><strong>Experimental features</strong>: Mark unstable APIs that might change</li>
+<li><strong>Code review</strong>: Use as documentation during code reviews</li>
+<li><strong>Migration guides</strong>: Help developers migrate to new APIs gradually</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="plugin-not-detecting-issues">Plugin not detecting issues</h3>
+<ol>
+<li>Make sure <code>custom_lint</code> is in your <code>dev_dependencies</code></li>
+<li>Ensure <code>analysis_options.yaml</code> has the plugin enabled:
+<pre class="language-yaml"><code class="language-yaml">analyzer:
+  plugins:
+    - custom_lint
+</code></pre>
+</li>
+<li>Restart your IDE or run <code>dart run custom_lint</code> in terminal</li>
+<li>Clean your project: <code>dart pub get</code> and delete <code>.dart_tool</code> folder</li>
+</ol>
+<h3 id="running-custom_lint-manually">Running custom_lint manually</h3>
+<pre class="language-bash"><code class="language-bash">cd your_project
+dart run custom_lint
+</code></pre>
+<h2 id="contributing">Contributing</h2>
+<p>Contributions are welcome! Please feel free to submit a Pull Request.</p>
+<h2 id="license">License</h2>
+<p>MIT License - see LICENSE file for details.</p>
+</section>
+
+
+      <section class="summary">
+          <h2>Libraries</h2>
+        <dl>
+          <dt id="do_not_use_annotation">
+  <span class="name"><a href="do_not_use_annotation/">do_not_use_annotation</a></span> 
+
+</dt>
+<dd>A Dart analyzer plugin that detects @DoNotUse annotations
+and reports info messages at usage sites, similar to @deprecated.
+</dd>
+
+        </dl>
+      </section>
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li class="self-crumb">do_not_use_annotation package</li>
+</ol>
+
+    <h5 class="hidden-xs"><span class="package-name">do_not_use_annotation</span> <span class="package-kind">package</span></h5>
+    <ol>
+      <li class="section-title">Libraries</li>
+      <li><a href="do_not_use_annotation/">do_not_use_annotation</a></li>
+</ol>
+
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div>
+</main>
+<footer>
+  <span class="no-break">
+    do_not_use_annotation
+      1.0.0
+  </span>
+  
+</footer>
+
+
+<script src="static-assets/highlight.pack.js?v1"></script>
+<script src="static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+
